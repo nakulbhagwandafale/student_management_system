@@ -172,33 +172,12 @@ The frontend runs at `http://localhost:5173`.
 | details    | JSONB       | NULLABLE       |
 | created_at | TIMESTAMPTZ | DEFAULT NOW()  |
 
-## Production Deployment Guide
+## Deployment
 
-This application is fully configured for deployment on modern, free-tier cloud providers. 
-
-### 1. Database (Neon Serverless Postgres)
-1. Create a free Postgres database at [Neon.tech](https://neon.tech/).
-2. Copy the Connection String.
-3. Run the SQL script located in `server/src/db/init.sql` using Neon's SQL Editor to set up the tables and initial seed data.
-
-### 2. Backend (Render)
-1. Connect your GitHub repository to [Render.com](https://render.com/) as a **Web Service**.
-2. **Root Directory:** `server`
-3. **Build Command:** `npm install`
-4. **Start Command:** `npm run start`
-5. **Environment Variables:**
-   - `DATABASE_URL`: Your Neon Connection String
-   - `NODE_ENV`: `production`
-   - `FRONTEND_URL`: The URL of your Vercel deployment (added after step 3)
-
-### 3. Frontend (Vercel)
-1. Connect your GitHub repository to [Vercel.com](https://vercel.com/) as a new Project.
-2. **Framework Preset:** `Vite`
-3. **Root Directory:** `client`
-4. **Environment Variables:**
-   - `VITE_API_URL`: Your deployed Render backend URL (must append `/api` at the end, e.g., `https://your-backend.onrender.com/api`)
-
-Once the frontend is deployed, copy the Vercel URL and add it as the `FRONTEND_URL` environment variable on your Render backend to configure the CORS security policy.
+The application is fully deployed and hosted across the following free cloud platforms:
+- **Frontend (UI):** Hosted on [Vercel](https://vercel.com/)
+- **Backend (API):** Hosted on [Render](https://render.com/)
+- **Database:** Hosted on [Neon Serverless PostgreSQL](https://neon.tech/)
 
 ## Author
 
