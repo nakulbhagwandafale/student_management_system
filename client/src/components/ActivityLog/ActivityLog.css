@@ -1,0 +1,50 @@
+.activity-log__list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.activity-log__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  transition: background var(--transition-fast);
+}
+
+.activity-log__item:hover {
+  background: var(--bg-hover);
+}
+
+.activity-log__item:not(:last-child) {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.activity-log__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.activity-log__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-log__desc {
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  font-weight: 450;
+  line-height: 1.4;
+}
+
+.activity-log__time {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: block;
+}
